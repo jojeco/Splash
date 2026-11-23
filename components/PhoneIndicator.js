@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { AccessibilityInfo, Animated, Easing, StyleSheet, Text, View } from 'react-native';
-import { getEmoji, getRotationDegrees, nextAngle } from '../constants/orientation';
+import { getEmoji, getLabel, getRotationDegrees, nextAngle } from '../constants/orientation';
 
 const ANIMATION_MS = 280;
 
@@ -87,7 +87,13 @@ export default function PhoneIndicator({ orientation, animate = true }) {
   });
 
   return (
-    <View style={styles.wrapper}>
+    <View
+      style={styles.wrapper}
+      accessible
+      accessibilityRole="image"
+      accessibilityLabel={`Screen orientation: ${getLabel(orientation)}`}
+      accessibilityLiveRegion="polite"
+    >
       <Text style={styles.emoji}>{getEmoji(orientation)}</Text>
       <View style={styles.rotationContainer}>
         <Animated.View style={[styles.phone, { transform: [{ rotate }] }]}>
