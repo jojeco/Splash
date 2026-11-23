@@ -11,3 +11,4 @@
 - [x] Add a focused test for the `appActiveRef` guard (simulate a sensor event arriving between the `background` and `active` AppState transitions). Done by extracting the guard logic into a pure `recordOrientationGuarded` (`lib/stats.js`) and covering it with plain-node tests in `scripts/stats.test.js`, no RN test runner needed.
 - Re-check dwell semantics for the iOS `inactive` state specifically — it's currently treated the same as `background`; confirm that's right on a real device.
 - [x] Fixed `isCode` in `lib/stats.js` accepting any positive integer as a valid orientation code (only 1-4 are real); corrupt/tampered saved data and out-of-range sensor codes are now dropped instead of silently accepted.
+- [x] Made `PhoneIndicator` screen-reader friendly: wrapper `View` now has `accessible`/`accessibilityRole="image"`/`accessibilityLabel` (via `getLabel`) so VoiceOver/TalkBack announce the orientation instead of reading raw emoji.
