@@ -12,3 +12,4 @@
 - Re-check dwell semantics for the iOS `inactive` state specifically — it's currently treated the same as `background`; confirm that's right on a real device.
 - [x] Fixed `isCode` in `lib/stats.js` accepting any positive integer as a valid orientation code (only 1-4 are real); corrupt/tampered saved data and out-of-range sensor codes are now dropped instead of silently accepted.
 - [x] Made `PhoneIndicator` screen-reader friendly: wrapper `View` now has `accessible`/`accessibilityRole="image"`/`accessibilityLabel` (via `getLabel`) so VoiceOver/TalkBack announce the orientation instead of reading raw emoji.
+- [x] Fixed `StatsPanel`'s export snapshot going stale: "Reset stats" (destructive confirm) and "Hide stats" now both call `setExportText(null)` alongside `onReset`/`onToggle`, so a reopened export can no longer show pre-reset or pre-hide data.

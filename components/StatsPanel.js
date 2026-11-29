@@ -18,7 +18,14 @@ export default function StatsPanel({ stats, now, seeded, visible, onToggle, onRe
   const confirmReset = () => {
     Alert.alert('Reset stats?', 'This clears your rotation history on this device.', [
       { text: 'Cancel', style: 'cancel' },
-      { text: 'Reset', style: 'destructive', onPress: onReset },
+      {
+        text: 'Reset',
+        style: 'destructive',
+        onPress: () => {
+          setExportText(null);
+          onReset();
+        },
+      },
     ]);
   };
 
@@ -94,7 +101,14 @@ export default function StatsPanel({ stats, now, seeded, visible, onToggle, onRe
         {exportText && canShare ? (
           <RotateButton label="Share…" onPress={shareExport} variant="secondary" />
         ) : null}
-        <RotateButton label="Hide stats" onPress={onToggle} variant="secondary" />
+        <RotateButton
+          label="Hide stats"
+          onPress={() => {
+            setExportText(null);
+            onToggle();
+          }}
+          variant="secondary"
+        />
       </View>
     </View>
   );
